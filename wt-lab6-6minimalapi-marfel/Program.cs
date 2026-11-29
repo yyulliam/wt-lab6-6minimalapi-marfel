@@ -1,23 +1,23 @@
-using wt_lab6_6minimalapi_marfel.Models;
+ï»¿using wt_lab6_6minimalapi_marfel.Models;
 using wt_lab6_6minimalapi_marfel.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Ïîäêëþ÷àåì Swagger äëÿ òåñòèðîâàíèÿ
+// ÐŸÐ¾Ð´ÐºÐ»ÑŽÑ‡Ð°ÐµÐ¼ Swagger Ð´Ð»Ñ Ñ‚ÐµÑÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Íàñòðîéêà Swagger UI
+// ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° Swagger UI
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-// === ÁËÎÊ 1: Áàçîâûå ýíäïîèíòû ===
-app.MapGet("/", () => Results.Text("Minimal API ðàáîòàåò!", "text/plain", System.Text.Encoding.UTF8));
+// === Ð‘Ð›ÐžÐš 1: Ð‘Ð°Ð·Ð¾Ð²Ñ‹Ðµ ÑÐ½Ð´Ð¿Ð¾Ð¸Ð½Ñ‚Ñ‹ ===
+app.MapGet("/", () => Results.Content("<h1 style='font-family: sans-serif;'>Minimal API Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÐµÑ‚!</h1>", "text/html", System.Text.Encoding.UTF8));
 app.MapGet("/api/info", () =>
 {
     return new
@@ -28,8 +28,8 @@ app.MapGet("/api/info", () =>
     };
 });
 
-// === ÁËÎÊ 3: GET-çàïðîñû ===
-// Ïîëó÷åíèå ñïèñêà âñåõ çàäà÷ (ñ ôèëüòðàöèåé ïî ïîèñêó)
+// === Ð‘Ð›ÐžÐš 3: GET-Ð·Ð°Ð¿Ñ€Ð¾ÑÑ‹ ===
+// ÐŸÐ¾Ð»ÑƒÑ‡ÐµÐ½Ð¸Ðµ ÑÐ¿Ð¸ÑÐºÐ° Ð²ÑÐµÑ… Ð·Ð°Ð´Ð°Ñ‡ (Ñ Ñ„Ð¸Ð»ÑŒÑ‚Ñ€Ð°Ñ†Ð¸ÐµÐ¹ Ð¿Ð¾ Ð¿Ð¾Ð¸ÑÐºÑƒ)
 app.MapGet("/api/products", (string? search) =>
 {
     var tasks = ProjectTaskStore.Tasks.AsEnumerable();
@@ -41,7 +41,7 @@ app.MapGet("/api/products", (string? search) =>
     return Results.Ok(tasks);
 });
 
-// Ïîëó÷åíèå çàäà÷è ïî ID
+// ÐŸÐ¾Ð»ÑƒÑ‡ÐµÐ½Ð¸Ðµ Ð·Ð°Ð´Ð°Ñ‡Ð¸ Ð¿Ð¾ ID
 app.MapGet("/api/products/{id}", (int id) =>
 {
     var task = ProjectTaskStore.Tasks.FirstOrDefault(x => x.Id == id);
@@ -51,18 +51,18 @@ app.MapGet("/api/products/{id}", (int id) =>
     return Results.Ok(task);
 });
 
-// === ÁËÎÊ 4: POST-çàïðîñ ===
+// === Ð‘Ð›ÐžÐš 4: POST-Ð·Ð°Ð¿Ñ€Ð¾Ñ ===
 app.MapPost("/api/products", (ProjectTask task) =>
 {
-    // Àâòîãåíåðàöèÿ ID
+    // ÐÐ²Ñ‚Ð¾Ð³ÐµÐ½ÐµÑ€Ð°Ñ†Ð¸Ñ ID
     task.Id = ProjectTaskStore.Tasks.Count == 0 ? 1 : ProjectTaskStore.Tasks.Max(x => x.Id) + 1;
     ProjectTaskStore.Tasks.Add(task);
 
-    // Âîçâðàùàåì 201 Created
+    // Ð’Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°ÐµÐ¼ 201 Created
     return Results.Created($"/api/products/{task.Id}", task);
 });
 
-// === ÁËÎÊ 5: PUT è DELETE ===
+// === Ð‘Ð›ÐžÐš 5: PUT Ð¸ DELETE ===
 app.MapPut("/api/products/{id}", (int id, ProjectTask updatedTask) =>
 {
     var task = ProjectTaskStore.Tasks.FirstOrDefault(x => x.Id == id);
