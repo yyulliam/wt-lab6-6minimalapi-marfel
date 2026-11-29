@@ -17,15 +17,14 @@ if (app.Environment.IsDevelopment())
 }
 
 // === БЛОК 1: Базовые эндпоинты ===
-app.MapGet("/", () => "Minimal API работает!");
-
+app.MapGet("/", () => Results.Text("Minimal API работает!", "text/plain", System.Text.Encoding.UTF8));
 app.MapGet("/api/info", () =>
 {
     return new
     {
         Application = "Web Technologies",
         Technology = "ASP.NET Core Minimal API",
-        Version = "1.0"
+        Version = "1.1"
     };
 });
 
