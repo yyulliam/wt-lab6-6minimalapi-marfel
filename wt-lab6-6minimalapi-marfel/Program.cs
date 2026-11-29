@@ -10,11 +10,10 @@ builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
 // Настройка Swagger UI
-if (app.Environment.IsDevelopment())
-{
+
     app.UseSwagger();
     app.UseSwaggerUI();
-}
+
 
 // === БЛОК 1: Базовые эндпоинты ===
 app.MapGet("/", () => Results.Content("<h1 style='font-family: sans-serif;'>Minimal API работает!</h1>", "text/html", System.Text.Encoding.UTF8));
