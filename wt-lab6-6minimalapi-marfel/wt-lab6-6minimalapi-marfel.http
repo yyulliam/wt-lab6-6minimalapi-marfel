@@ -1,0 +1,6 @@
+@wt_lab6_6minimalapi_marfel_HostAddress = http://localhost:5145
+
+GET {{wt_lab6_6minimalapi_marfel_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
