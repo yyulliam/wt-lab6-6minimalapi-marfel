@@ -1,5 +1,4 @@
-﻿namespace wt_lab6_6minimalapi_marfel.Models;
-
+﻿namespace wt_lab7_7postgres_efcore_marfel.Models;
 public class ProjectTask
 {
     public int Id { get; set; }
@@ -7,4 +6,5 @@ public class ProjectTask
     public string Assignee { get; set; } = "";
     public string Priority { get; set; } = "";
     public bool IsCompleted { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
